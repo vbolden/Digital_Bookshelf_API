@@ -13,29 +13,47 @@ router.post("/", async (req, res) => {
 
 // READ ALL
 router.get("/", async (req, res) => {
-    const result = await Book.find({});
+    try {
+        const result = await Book.find({});
 
-    res.json(result);
+        res.json(result);
+
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 });
 
 // READ ONE
 router.get("/:id", async (req, res) => {
-    const book = await Book.findById(req.params.id);
-    res.json(book);
+    try {
+        const book = await Book.findById(req.params.id);
+
+        res.json(book);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 });
 
 // UPDATE
 router.put("/:id", async (req, res) => {
-    const updatedBook = await Book.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    try {
+        const updatedBook = await Book.findByIdAndUpdate(req.params.id, req.body, { new: true });
 
-    res.json(updatedBook);
+        res.json(updatedBook);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
 });
 
 // DELETE
 router.delete("/:id", async (req, res) => {
-    const deletedBook = await Book.findByIdAndDelete(req.params.id);
+    try {
+        const deletedBook = await Book.findByIdAndDelete(req.params.id);
 
-    res.json(deletedBook);
-})
+        res.json(deletedBook);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
 
 module.exports = router;
